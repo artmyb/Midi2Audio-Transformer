@@ -1,0 +1,14 @@
+# TRAINING PARAMETERS CONFIGURATION
+SR = 22050 
+N_MELS = 128
+HOP_LENGTH = 256
+HIDDEN_DIM = 256
+N_HEADS = 8
+N_LAYERS = 6
+BATCH_SIZE = 16
+START_EPOCH = 241 # in case we stop and resume training, must change start epoch to where we left
+TARGET_EPOCHS = 400
+LR = 1e-5
+CONTEXT_WINDOW_SEC = 1 # context window in seconds
+
+"from config import SR,  N_MELS, HOP_LENGTH, HIDDEN_DIM, N_HEADS, N_LAYERS, BATCH_SIZE, START_EPOCH, NUM_ADDITIONAL_EPOCHS, LR, CONTEXT_WINDOW_S"
