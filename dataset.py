@@ -3,7 +3,6 @@ import numpy as np
 import librosa
 import pretty_midi
 from torch.utils.data import Dataset
-from train import CONTEXT_WINDOW_SEC
 
 '''
 the dataset must be a pair of *.mid and *.wav files of the same name.
@@ -13,6 +12,8 @@ audio spectrogram is divided into frames.
 in between those frames, there are midi frames in which midi states are stored.
 for the midi events, we follow a state based approach rathen than event based.
 '''
+
+from config import SR,  N_MELS, HOP_LENGTH, HIDDEN_DIM, N_HEADS, N_LAYERS, BATCH_SIZE, START_EPOCH, LR, CONTEXT_WINDOW_SEC
 
 class MidiAudioDataset(Dataset):
     def __init__(self, audio_path, midi_path, sr=22050, n_mels=128, hop_length=256):
@@ -57,7 +58,7 @@ class MidiAudioDataset(Dataset):
         return len(self.mel) - 100
 
     def __getitem__(self, idx):
-        window = 86 #this number determines the context length. right now, the context length is around 1 second (86*hop_length/SR)
+        window = int(CONTEXT_WINDOW_SEC*SR/HOP_LENGTH) #this number determines the context length. right now, the context length is around 1 second.
         x_mel = self.mel[idx : idx + window]
         x_midi = self.midi_data[idx : idx + window]
         y_mel = self.mel[idx + 1 : idx + window + 1]
